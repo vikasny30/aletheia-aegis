@@ -38,7 +38,7 @@ export interface EvalCase {
   response: string;
   expected: ExpectedVerdict;
   note?: string;
-  /** Provenance, e.g. "hand-built" or "model output (Claude Sonnet), hand-labeled".
+  /** Provenance, e.g. "hand-built" or "model output (Claude Sonnet), model-assisted labels".
    *  Recorded for auditability; scoring ignores it. */
   source?: string;
 }
