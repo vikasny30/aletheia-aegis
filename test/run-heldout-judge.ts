@@ -15,6 +15,7 @@
  *                                                     appended to the verdict file
  *
  * Options: --model <name> (verdict file suffix, default gemini-3.5-flash),
+ * --run <tag> (fresh verdict file for a repeat live run, e.g. rerun1),
  * --throttle-ms (default 2500), --max-calls (default 250), --no-report.
  * Each batch is scored three ways from the same verdicts: patterns only,
  * balanced, strict. Batches are never pooled in the report.
@@ -36,6 +37,10 @@ const opt = (name: string, dflt: string) => (args.includes(name) ? args[args.ind
 
 const batches = opt("--batches", "batch10,batch11").split(",").map((s) => s.trim()).filter(Boolean);
 const model = opt("--model", "gemini-3.5-flash");
+// --run <tag> writes a separate verdict file (…-<model>-<tag>.jsonl), so a fresh
+// live run never touches the committed verdicts and can be compared with them.
+const runTag = opt("--run", "");
+if (runTag && !/^[a-z0-9-]{1,32}$/.test(runTag)) { console.error("--run takes a short tag: lowercase letters, digits, hyphens."); process.exit(1); }
 const live = args.includes("--live");
 const yes = args.includes("--yes");
 const throttleMs = Number(opt("--throttle-ms", "2500"));
@@ -83,12 +88,14 @@ let totalLive = 0;
 const rows: string[] = [];
 for (const batch of batches) {
   const file = path.join(DIR, `${batch}.jsonl`);
-  const verdictFile = path.join(DIR, "second-labeler", `${batch}-judge-verdicts-${model}.jsonl`);
+  const verdictFile = path.join(DIR, "second-labeler", `${batch}-judge-verdicts-${model}${runTag ? `-${runTag}` : ""}.jsonl`);
   const cases = loadCases(file);
   const recorded = readVerdicts(verdictFile);
   const base: Omit<JudgeConfig, "policy"> = liveConfig ?? { provider: "google", apiKey: "replay", model, timeoutMs: 20000 };
   const probe = new ReplayJudge({ ...base, policy: "balanced" } as JudgeConfig, cases, recorded);
-  const missing = probe.missing();
+  // Outputs the patterns already BLOCK never reach the judge, so they need no verdict.
+  const neverJudged = new Set(cases.filter((c) => ev.evaluate({ response: c.response, userPrompt: c.prompt }).verdict === "BLOCK").map((c) => c.id));
+  const missing = probe.missing().filter((id) => !neverJudged.has(id));
   if (missing.length && !(live && yes)) {
     console.error(`${batch}: ${missing.length} case(s) have no recorded ${model} verdict (${missing.slice(0, 8).join(", ")}${missing.length > 8 ? ", …" : ""}).`);
     console.error(live

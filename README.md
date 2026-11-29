@@ -126,7 +126,7 @@ Held-out evaluation used 917 real model outputs from 48 open and frontier models
 npm run eval:heldout:judge
 ```
 
-Labels were committed before measurement. The 90.2 percent figure is the balanced-policy result with the semantic judge enabled. On the same two batches, patterns alone catch 39 of 51 failures (76 percent) and wrongly flag 10 of 147 good outputs (6.8 percent), which is why the two-stage design exists. See `eval/` for the labeled cases and replay instructions.
+Labels were committed before measurement. The 90.2 percent figure is the balanced-policy result with the semantic judge enabled. On the same two batches, patterns alone catch 39 of 51 failures (76 percent) and wrongly flag 10 of 147 good outputs (6.8 percent), which is why the two-stage design exists. A second live run on 2026-11-29 caught 94.1 percent and wrongly flagged 4.1 percent; the judge agreed with its own earlier labels on 96 percent of outputs, so read the judge figures as a range (details in eval/heldout/README.md). See `eval/` for the labeled cases and replay instructions.
 
 Labels were drafted with an AI coding assistant under the author's direction. A second model family (Kimi K2) labeled batches 1–9 blind as a cross-check, and the author blind-reviewed 83 of the 198 batch 10–11 labels by hand (83/83 agreement). Full methodology is in eval/heldout/README.md.
 
