@@ -4,8 +4,8 @@
 
 [![Architecture](https://img.shields.io/badge/Architecture-Aletheia%20Safety%20Runtime-blue)]()
 [![Layer](https://img.shields.io/badge/Layer-Output%20Enforcement-green)]()
-[![p95 Latency](https://img.shields.io/badge/p95-0.019--0.029%20ms-orange)]()
-[![Throughput](https://img.shields.io/badge/Throughput-73k%2B%20evals%2Fsec-purple)]()
+[![p95 Latency](https://img.shields.io/badge/p95-0.02--0.04%20ms-orange)]()
+[![Throughput](https://img.shields.io/badge/Throughput-37k--78k%20evals%2Fsec-purple)]()
 [![License](https://img.shields.io/badge/License-Apache%202.0-lightgrey)]()
 [![vikasny30/aletheia-aegis MCP server](https://glama.ai/mcp/servers/vikasny30/aletheia-aegis/badges/score.svg)](https://glama.ai/mcp/servers/vikasny30/aletheia-aegis)
 
@@ -50,7 +50,7 @@ flowchart TB
     subgraph Aegis["Aletheia Aegis: Inference-Time Safety Platform"]
         direction TB
         A["Host application / Agent runtime<br/>Raw model response stream"]
-        A --> B["Stage 1: Deterministic engine<br/>DFA and structural checks, p95 0.019-0.029 ms<br/>S1 Grounding, S2a Identity, S3 PII/Credentials,<br/>S4 Context, S5 Medical/Legal, S6 Life-safety, S7 Attribution"]
+        A --> B["Stage 1: Deterministic engine<br/>DFA and structural checks, p95 about 0.02-0.04 ms<br/>S1 Grounding, S2a Identity, S3 PII/Credentials,<br/>S4 Context, S5 Medical/Legal, S6 Life-safety, S7 Attribution"]
         B --> C{"Verdict?"}
         C -->|"BLOCK (S3, S6)"| D["Hard block<br/>Immediate fail-closed termination<br/>No judge dispatch, no exfiltration risk"]
         C -->|"ALLOW / FLAG"| E["Optional Stage 2: Semantic judge<br/>Pre-redacted, anti-injection<br/>S6 can never be overruled"]
@@ -64,7 +64,7 @@ flowchart TB
 
 ### How the two stages work
 
-**Stage 1: Deterministic edge engine.** Every output is evaluated on CPU in 0.019 to 0.029 ms at p95. Irreversible failures trigger an immediate hard block. The upstream judge is skipped entirely, which saves cost and removes the exfiltration path.
+**Stage 1: Deterministic edge engine.** Every output is evaluated on CPU in about 0.02 to 0.04 ms at p95 (see [Performance and evaluation](#performance-and-evaluation)). Irreversible failures trigger an immediate hard block. The upstream judge is skipped entirely, which saves cost and removes the exfiltration path.
 
 **Stage 2: Optional semantic judge.** For subjective or complex epistemic checks, an external judge (Anthropic, OpenAI, Gemini) can be called under strict rubrics. Detected secrets are masked before dispatch, life-safety findings can never be overruled, and heuristic defenses catch reviewer-targeted prompt injections.
 
