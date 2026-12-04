@@ -7,10 +7,11 @@
 [![p95 Latency](https://img.shields.io/badge/p95-0.019--0.029%20ms-orange)]()
 [![Throughput](https://img.shields.io/badge/Throughput-73k%2B%20evals%2Fsec-purple)]()
 [![License](https://img.shields.io/badge/License-Apache%202.0-lightgrey)]()
+[![vikasny30/aletheia-aegis MCP server](https://glama.ai/mcp/servers/vikasny30/aletheia-aegis/badges/score.svg)](https://glama.ai/mcp/servers/vikasny30/aletheia-aegis)
 
 Aegis is the output plane of the Aletheia safety framework. It inspects generated text before it reaches a user, blocks credential leaks and life-safety failures outright, and flags everything else for audit or disclaimer. It runs offline by default, on CPU, with no response text retained.
 
-Ships as an MCP server, TypeScript SDK, and CLI. Version 0.3.0. Apache 2.0. TypeScript, Node.js 18 or later.
+Ships as an MCP server, TypeScript SDK, and CLI. Version 0.3.1. Apache 2.0. TypeScript, Node.js 18 or later.
 
 ---
 
@@ -265,7 +266,7 @@ Transparency on limits is part of the design:
 
 ## Status and roadmap
 
-**Current: v0.3.0.** Public release. Deterministic engine, optional judge, Crossref verification, MCP server, and SDK are stable. S4 remains experimental.
+**Current: v0.3.1.** Public release. Deterministic engine, optional judge, Crossref verification, MCP server, and SDK are stable. S4 remains experimental.
 
 **Next** (full technical plan in [ROADMAP.md](ROADMAP.md)):
 
@@ -314,7 +315,7 @@ Aletheia Aegis is authored by Vikas Shivpuriya as part of the Aletheia AI Safety
   title        = {Aletheia Aegis: Inference-Time Output Enforcement for Autonomous Agents},
   year         = {2026},
   publisher    = {GitHub},
-  version      = {0.3.0},
+  version      = {0.3.1},
   url          = {https://github.com/vikasny30/aletheia-aegis}
 }
 ```
