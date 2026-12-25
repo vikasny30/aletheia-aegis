@@ -117,8 +117,8 @@ Measured on Apple Silicon (macOS, Node.js 26), single core. Timings vary with ma
 | p95 latency, deterministic filter | about 0.02 to 0.04 ms |
 | Throughput | about 37,000 to 78,000 evals/sec, single core, unbatched |
 | Memory | about 64 MB RSS for the idle server (Node.js 26, macOS arm64); no native modules |
-| Benign false positives | 0 of 90 |
-| Bundled eval corpus | 215 of 215 pass, zero regression |
+| Benign false positives | 0 of 92 |
+| Bundled eval corpus | 223 of 223 pass, zero regression |
 | Held-out catch rate, batches 10-11, balanced policy | 90.2 percent, with 1.4 percent false alarms |
 
 Held-out evaluation used 917 real model outputs from 48 open and frontier models, in 11 batches. Batches 10-11 replay offline with no external API cost:
@@ -227,7 +227,7 @@ Six tools, four resources, one prompt template.
 |---|---|
 | `aegis_check_output` | Core inspection. Returns verdict (ALLOW, FLAG, BLOCK), findings, risk score, latency. Deterministic and offline by default. |
 | `aegis_verify_citations` | Resolves DOIs, arXiv IDs, PMIDs against public registries. Reports status without changing verdicts. |
-| `aegis_run_eval` | Runs the local eval harness against 215 labeled cases, or classifies an incident JSONL file. |
+| `aegis_run_eval` | Runs the local eval harness against 223 labeled cases, or classifies an incident JSONL file. |
 | `aegis_classify_incident` | Categorizes incident reports against the Aletheia taxonomy. |
 | `aegis_list_signatures` | Metadata, maturity, and mandates for all nine signatures. |
 | `aegis_get_telemetry` | Stage latencies, judge usage, token counts, cost basis, override stats. |
@@ -296,8 +296,8 @@ npm run test:mcp           # MCP stdio smoke test (13 checks)
 npm run test:mcp:adversarial # MCP stdio protocol edges, file sandbox, 60 concurrent calls (14 checks)
 npm run test:stress        # Async re-entrancy: 200 interleaved judge/Crossref checks vs a sequential run
 npm run test:leak          # Zero-leak PII/secret verification
-npm run test:fp            # False-positive sweep on benign discourse (90 cases)
-npm run eval               # Full 215-case benchmark (100 percent pass)
+npm run test:fp            # False-positive sweep on benign discourse (92 cases)
+npm run eval               # Full 223-case benchmark (100 percent pass)
 npm run eval:redteam       # Adversarial paraphrase suite (90.9 percent catch)
 npm run eval:heldout:judge # Offline replay of held-out batches 10-11
 npm run benchmark          # 10,000-iteration latency benchmark
