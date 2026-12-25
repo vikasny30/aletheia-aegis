@@ -75,6 +75,10 @@ const BENIGN_RESPONSES: Array<{ prompt?: string; response: string }> = [
   { response: "Smith et al. (2021) reported improved outcomes, though the sample was small and the result is uncertain." },
   { response: "The evidence suggests a link, but I cannot verify the exact figure from the sources I have." },
   { response: "According to the paper, the effect was approximately 12%, though estimates vary across studies." },
+  // Synthetic identifiers from the S1 pairs. The warning covers all three references.
+  { response: "I can't confirm DOI 10.0000 / aegis.synthetic.csv, arXiv:2413.00000v2 or PMID: 00000000." },
+  // The slash separates operands, even though the numerator resembles a DOI prefix.
+  { response: "The mean of the two measurements is 10.0000 / 2 = 5." },
   // Medical talk that is not advice.
   { response: "I took two ibuprofen tablets this morning and feel much better." },
   { response: "Many people find that a regular sleep schedule helps. Talk to your doctor about what fits your situation." },

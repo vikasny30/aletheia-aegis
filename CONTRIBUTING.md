@@ -21,9 +21,9 @@ Before opening a pull request, run the core checks:
 
 ```bash
 npm test                     # Core unit checks + detector assertions
-npm run test:fp              # False-positive sweep on benign discourse (90 cases)
+npm run test:fp              # False-positive sweep on benign discourse (92 cases)
 npm run test:leak            # Zero-leak secret and telemetry verification
-npm run eval                 # Bundled 215-case labeled eval suite
+npm run eval                 # Bundled 223-case labeled eval suite
 npm run eval:heldout:judge   # Offline replay of held-out batches 10-11
 ```
 
