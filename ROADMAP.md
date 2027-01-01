@@ -5,10 +5,10 @@ This roadmap outlines the architectural evolution of **Aletheia Aegis** from a s
 ---
 
 ## Current Baseline (v0.3.0)
-- **Engine**: Sub-millisecond (<0.8ms) AST and regex pattern-matching engine running locally with zero LLM in the hot path (~4,800 evals/sec).
+- **Engine**: Sub-millisecond (p95 about 0.02–0.04 ms) DFA, regex, and structural pattern-matching engine running locally with zero LLM in the hot path (~37,000–78,000 evals/sec, single core, unbatched).
 - **Enforcement**: Fail-closed detection for leaked secrets (AWS, OpenAI, DB URIs, private keys), tool parameter forgery, prompt-injection echoes, and life-safety triggers.
 - **Ecosystem**: Published on npm (`aletheia-aegis@0.3.0`) and the official Model Context Protocol (MCP) registry (`io.github.vikasny30/aletheia-aegis`).
-- **Validation**: 120+ adversarial test cases with bundled red-team evaluation harness.
+- **Validation**: 255 labeled eval cases, 104 benign false-positive cases, and 72 held-out cases with bundled red-team evaluation harness.
 
 ---
 
